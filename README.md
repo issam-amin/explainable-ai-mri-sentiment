@@ -52,7 +52,7 @@ cd explainable-ai-mri-sentiment
 4. Run both notebooks in the [Notebooks folder](https://github.com/issam-amin/explainable-ai-mri-sentiment/tree/main/Notebooks).
 
 > [!NOTE]  
-> You can download the models, tokenizers, and explainers directly from this [Drive](https://drive.google.com/drive/folders/17tx6uP29TCEGWpqOTSo6tvb81UdRdPaD?usp=sharing) and place them in the Model folder.
+> You can download the models, tokenizers, and explainers directly from this [Drive](https://drive.google.com/drive/folders/16RrFiB35yncwOhHqdsPsU5jR5Dz1uGJL?usp=sharing) and place them in the Model folder.
 
 5. Run the web interface : 
 ```bash
