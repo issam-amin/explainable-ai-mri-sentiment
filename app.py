@@ -198,7 +198,7 @@ def explain_gradcam():
     plt.imsave(gradcam_path, superimposed_img)
 
     predicted_label = class_names[int(class_index)]
-    confidence = tf.nn.softmax(predictions[0])[class_index].numpy()
+    confidence = predictions[0][class_index].numpy()
     method = "Grad-CAM"
 
     return render_template(
@@ -257,7 +257,7 @@ def explain_lime():
     plt.imsave(lime_path, img_with_boundaries)
 
     predicted_label = class_names[class_index]
-    confidence = tf.nn.softmax(predictions[0])[class_index].numpy()
+    confidence = predictions[0][class_index]
     method = "LIME_image"
 
     return render_template(
