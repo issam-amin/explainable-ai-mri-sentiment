@@ -45,19 +45,23 @@ cd explainable-ai-mri-sentiment
 ```bash
   pip install -r requirements.txt
 ```
-3. Run both notebooks in the [Notebooks folder](https://github.com/issam-amin/explainable-ai-mri-sentiment/tree/main/Notebooks).
+3. Download the NLTK language data (run this from the project folder) :
+```bash
+  python -m nltk.downloader -d nltk_data stopwords punkt punkt_tab wordnet omw-1.4
+```
+4. Run both notebooks in the [Notebooks folder](https://github.com/issam-amin/explainable-ai-mri-sentiment/tree/main/Notebooks).
 
 > [!NOTE]  
 > You can download the models, tokenizers, and explainers directly from this [Drive](https://drive.google.com/drive/folders/17tx6uP29TCEGWpqOTSo6tvb81UdRdPaD?usp=sharing) and place them in the Model folder.
 
-4. Run the web interface : 
+5. Run the web interface : 
 ```bash
   flask run 
 ```
 
-5. Choose the task to perform (image or text classification).  
+6. Choose the task to perform (image or text classification).  
 
-6. Choose the explainability method :
+7. Choose the explainability method :
 - For **text classification**: use **SHAP** or **LIME**.  
 - For **image classification**: use **Grad-CAM** or **LIME**.  
 
