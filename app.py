@@ -25,21 +25,23 @@ def predict_proba(texts):
 
 app = Flask(__name__)
 
+MODEL_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'Model')
+
 def init():
     global sentiment_model, tokenizer, brain_tumor_model, explainer
 
     # Load the models
-    sentiment_model = tf.keras.models.load_model('/Users/mac/Desktop/Explainable-Ai-image-and-text-classification/Model/Sentiment_Analysis_model/sentiment_analysis_model.h5')
+    sentiment_model = tf.keras.models.load_model(os.path.join(MODEL_DIR, 'Sentiment_Analysis_model', 'sentiment_analysis_model.h5'))
 
     # Load the tokenizer
-    with open('/Users/mac/Desktop/Explainable-Ai-image-and-text-classification/Model/Sentiment_Analysis_model/tokenizer.pickle', 'rb') as handle:
+    with open(os.path.join(MODEL_DIR, 'Sentiment_Analysis_model', 'tokenizer.pickle'), 'rb') as handle:
         tokenizer = pickle.load(handle)
 
     # Load the brain tumor model
-    brain_tumor_model = tf.keras.models.load_model('/Users/mac/Desktop/Explainable-Ai-image-and-text-classification/Model/Brain_MRI_model/Brain_Tumor_model.h5')
+    brain_tumor_model = tf.keras.models.load_model(os.path.join(MODEL_DIR, 'Brain_MRI_model', 'Brain_Tumor_model.h5'))
 
     # Load the SHAP explainer
-    with open("/Users/mac/Desktop/Explainable-Ai-image-and-text-classification/Model/ShapExplainer/shap_explainer.pkl", "rb") as f:
+    with open(os.path.join(MODEL_DIR, 'ShapExplainer', 'shap_explainer.pkl'), 'rb') as f:
         explainer = pickle.load(f)
 
 
